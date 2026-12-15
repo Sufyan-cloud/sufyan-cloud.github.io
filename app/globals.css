@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Design tokens, available as Tailwind colours (bg-ink, text-lilac, …) */
+@theme {
+  --color-ink: #111827;
+  --color-body: #d1d5db;
+  --color-muted: #9ca3af;
+  --color-pink: #f9a8d4;
+  --color-rose: #ec4899;
+  --color-lilac: #d8b4fe;
+  --color-sky: #93c5fd;
+
+  /* The fictional theatre in the prototype has its own look */
+  --color-stage: #1f3a5f;
+  --color-stage-hover: #274c7c;
+  --color-paper: #faf8f4;
+  --color-leaf: #2f7d5b;
+  --color-leaf-soft: #e8f3ec;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+
+  body {
+    color: var(--color-body);
+    font-family: var(--font-sans);
+  }
+
+  /* Soft light behind the page. A fixed layer scrolls more smoothly on phones than a fixed background. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, rgb(100 116 139 / 0.38), transparent 70%),
+      radial-gradient(60rem 60rem at 100% 35%, rgb(99 102 151 / 0.32), transparent 70%);
+  }
+
+  /* Visible keyboard focus everywhere. Light areas set --focus to a darker colour. */
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-pink));
+    outline-offset: 3px;
+  }
+}
+
+/* Glass card used everywhere on the dark pages */
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, rgb(51 65 85 / 0.72) 0%, rgb(30 41 59 / 0.55) 45%, rgb(13 90 99 / 0.72) 100%);
+}
+
+/* Hero artwork: the line draws itself, then its handles pop in */
+@utility draw-in {
+  stroke-dasharray: 1 2;
+  animation: draw 1.8s ease-in-out both;
+}
+@utility pop-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.05; /* just past the start, so the rounded end doesn't show as a dot */
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* People who ask for less motion get the finished page straight away */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
