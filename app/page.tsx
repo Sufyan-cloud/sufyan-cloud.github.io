@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PenPath } from "@/components/pen-path";
 import { site } from "@/lib/site";
-import wireframe from "@/public/game-ahead-wireframe.webp";
+import landscape from "./work/game-ahead/images/home.webp";
 
 const process = [
   { step: "Research", text: "Interviews and moderated usability tests, so the problem is real before any design." },
@@ -42,6 +42,29 @@ export default function Home() {
         </h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <Link
+            href="/work/game-ahead/"
+            className="glass group flex flex-col gap-6 p-6 transition-transform hover:-translate-y-1 sm:p-8"
+          >
+            <Image
+              src={landscape}
+              alt=""
+              className="h-56 w-full rounded-xl border border-white/10 object-cover object-top"
+              placeholder="blur"
+            />
+            <div>
+              <p className="text-sm text-lilac">Information architecture · Live web app</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">A year of games, drawn as a landscape</h3>
+              <p className="mt-3">
+                Game Ahead is a calendar of upcoming video games. I took it from MSc wireframes to a live site that updates
+                itself every morning.
+              </p>
+              <span className="mt-4 inline-block font-medium text-pink">
+                Read the case study <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </div>
+          </Link>
+
+          <Link
             href="/work/becoming-a-friend/"
             className="glass group flex flex-col gap-6 p-6 transition-transform hover:-translate-y-1 sm:p-8"
           >
@@ -58,28 +81,6 @@ export default function Home() {
               </span>
             </div>
           </Link>
-
-          <article className="glass flex flex-col gap-6 p-6 sm:p-8">
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-white">
-              <Image
-                src={wireframe}
-                alt="Wireframe of Game Ahead: a grid of upcoming game releases with filters for genre, release date, price and edition."
-                className="h-56 w-full object-cover object-top"
-                placeholder="blur"
-              />
-            </div>
-            <div>
-              <p className="flex flex-wrap items-center gap-2 text-sm text-lilac">
-                Information architecture · Web app
-                <span className="whitespace-nowrap rounded-full border border-sky/50 px-2 py-0.5 text-xs text-sky">In progress</span>
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-white">Game Ahead</h3>
-              <p className="mt-3">
-                A calendar for upcoming game releases. I designed its structure, user flows and wireframes during my MSc;
-                I&apos;m now building it as a live web app.
-              </p>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -145,7 +146,7 @@ export default function Home() {
 // Small illustration for the case-study card: six steps before, three after.
 function StepComparison() {
   return (
-    <div className="rounded-xl border border-white/10 bg-ink/50 p-4 sm:p-5" aria-hidden="true">
+    <div className="rounded-xl border border-white/10 bg-ink/50 p-4 sm:p-5 lg:flex lg:h-56 lg:flex-col lg:justify-center" aria-hidden="true">
       {[
         { label: "Before", steps: 6, color: "bg-rose" },
         { label: "After", steps: 3, color: "bg-lilac" },

@@ -20,7 +20,11 @@ Pushing to `main` publishes the site: GitHub Actions checks, builds and deploys 
 | File | What it does |
 | --- | --- |
 | `app/page.tsx` | Home page |
-| `app/work/becoming-a-friend/page.tsx` | The case study |
+| `app/work/game-ahead/page.tsx` | Case study: [Game Ahead](https://github.com/Sufyan-cloud/game-ahead), from wireframes to a live web app |
+| `app/work/becoming-a-friend/page.tsx` | Case study: a usability test, and the joining process rebuilt as a prototype |
+| `components/case-study.tsx` | Pieces both case studies share |
+| `components/clip.tsx` | A silent clip with a pause button |
+| `components/art-grid.tsx` | Game Ahead's colour and shape rule as a picture |
 | `lib/friend-flow.ts` | Both joining flows as plain data: steps, fields and research notes |
 | `components/flow-demo.tsx` | The prototype's logic: current step, checking fields, the simulated payment |
 | `components/flow-steps.tsx` | The prototype's screens (the fictional theatre site) |
@@ -35,5 +39,9 @@ Pushing to `main` publishes the site: GitHub Actions checks, builds and deploys 
   problem. Loading the page never takes focus.
 - **The address depends on Gift Aid.** It's optional until Gift Aid is ticked, because
   [a declaration must include the donor's home address](https://www.gov.uk/guidance/gift-aid-declarations-claiming-tax-back-on-donations).
+- **The clip behaves.** It plays only while it's on screen, always has a pause button, and waits to be started on devices
+  that ask for less motion.
+- **`/game-ahead/` is taken.** Game Ahead is published from its own repository at that address, so its case study keeps its
+  files in `public/work/game-ahead/`.
 - **Nothing is sent anywhere.** There's no server, no analytics and no real payment. The password box is masked with CSS
   so browsers don't offer to save a made-up password.
