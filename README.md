@@ -20,11 +20,13 @@ Pushing to `main` publishes the site: GitHub Actions checks, builds and deploys 
 | File | What it does |
 | --- | --- |
 | `app/page.tsx` | Home page |
-| `app/work/game-ahead/page.tsx` | Case study: [Game Ahead](https://github.com/Sufyan-cloud/game-ahead), from wireframes to a live web app |
+| `app/work/game-ahead/page.tsx` | Case study: [Game Ahead](https://github.com/Sufyan-cloud/game-ahead), from card sorts and wireframes to a live web app |
 | `app/work/becoming-a-friend/page.tsx` | Case study: a usability test, and the joining process rebuilt as a prototype |
 | `components/case-study.tsx` | Pieces both case studies share |
 | `components/clip.tsx` | A silent clip with a pause button |
 | `components/art-grid.tsx` | Game Ahead's colour and shape rule as a picture |
+| `components/card-sorts.tsx` | The two card sorts, drawn as groups of cards |
+| `components/diagram.tsx` | A diagram, or the part that's readable at this size, linked to the whole one |
 | `lib/friend-flow.ts` | Both joining flows as plain data: steps, fields and research notes |
 | `components/flow-demo.tsx` | The prototype's logic: current step, checking fields, the simulated payment |
 | `components/flow-steps.tsx` | The prototype's screens (the fictional theatre site) |

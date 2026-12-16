@@ -55,8 +55,8 @@ export default function Home() {
               <p className="text-sm text-lilac">Information architecture · Live web app</p>
               <h3 className="mt-2 text-xl font-semibold text-white">A year of games, drawn as a landscape</h3>
               <p className="mt-3">
-                Game Ahead is a calendar of upcoming video games. I took it from MSc wireframes to a live site that updates
-                itself every morning.
+                Game Ahead is a calendar of upcoming video games. I took it from card sorts and wireframes to a live
+                site that updates itself every day.
               </p>
               <span className="mt-4 inline-block font-medium text-pink">
                 Read the case study <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
