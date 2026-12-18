@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>History of Playstation</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates&family=Rubik+Moonrocks&display=swap"
+      rel="stylesheet"
+    />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button id="open-sidebar-button" onclick="openSidebar()">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        height="40px"
+        viewbox="0 -960 960 960"
+        width="40px"
+        fill="#c9c9c9"
+      >
+        <path
+          d="M165.13-254.62q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.86q7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.87q-7.22 7.12-17.9 7.12H165.13Zm0-200.25q-10.68 0-17.9-7.27-7.23-7.26-7.23-17.99 0-10.74 7.23-17.87 7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.27 7.23 7.26 7.23 17.99 0 10.74-7.23 17.87-7.22 7.13-17.9 7.13H165.13Zm0-200.26q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.87q7.22-7.12 17.9-7.12h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.86q-7.22 7.13-17.9 7.13H165.13Z"
+        />
+      </svg>
+    </button>
+    <nav id="navbar">
+      <div class="nav-main">
+        <ul>
+          <li>
+            <button id="close-sidebar-button" onclick="closeSidebar()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="40px"
+                viewbox="0 -960 960 960"
+                width="40px"
+                fill="#c9c9c9"
+              >
+                <path
+                  d="m480-444.62-209.69 209.7q-7.23 7.23-17.5 7.42-10.27.19-17.89-7.42-7.61-7.62-7.61-17.7 0-10.07 7.61-17.69L444.62-480l-209.7-209.69q-7.23-7.23-7.42-17.5-.19-10.27 7.42-17.89 7.62-7.61 17.7-7.61 10.07 0 17.69 7.61L480-515.38l209.69-209.7q7.23-7.23 17.5-7.42 10.27-.19 17.89 7.42 7.61 7.62 7.61 17.7 0 10.07-7.61 17.69L515.38-480l209.7 209.69q7.23 7.23 7.42 17.5.19 10.27-7.42 17.89-7.62 7.61-17.7 7.61-10.07 0-17.69-7.61L480-444.62Z"
+                />
+              </svg>
+            </button>
+          </li>
+          <li class="nav-logo">
+            <a href="index.html">
+              <img
+                class="PS-logo"
+                src="images/playstation-logo-1-blue.png"
+                alt="Playstation Logo"
+              />
+            </a>
+          </li>
+          <li class="nav-link">
+            <a href="timeline.html">Playstation console Timeline</a>
+          </li>
+          <li class="nav-link">
+            <a href="specs.html">Playstation console Specs</a>
+          </li>
+          <li class="nav-link">
+            <a href="Exclusive-games.html">Exclusive Games</a>
+          </li>
+          <li><a class="accent-link" href="gamer-quiz.html">Gamer Quiz</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <section class="carousel-section">
+      <div class="row">
+        <article class="intro">
+          <h1 class="title">Playstation</h1>
+          <p class="Description">Revolutionising gaming since 1994</p>
+          <div class="trivia">
+            Did you know? The original PlayStation was almost a collaboration
+            with Nintendo!
+          </div>
+          <div class="trivia">
+            Did you know? Sony Sold 300,000 sell in the first month of
+            Playstation 1's release!
+          </div>
+          <div class="trivia">
+            Did you know? The PlayStation 2 is the top-selling console in the
+            history of video games, with more than 160 million units sold.
+          </div>
+          <div class="trivia">
+            Did you know? The original PlayStation launched with only 17 games,
+            which rose to 10,000 during the PS2 era.
+          </div>
+        </article>
+
+        <!-- Carousel container (right column) -->
+
+        <div class="carousel">
+          <div class="slide">
+            <div class="fade">
+              <div class="cap2">1/5</div>
+              <img
+                src="images/ps1-console-img-edited.png"
+                alt="A photo of PS1"
+              />
+              <div class="cap">Playstation 1 (1994)</div>
+            </div>
+            <div class="fade">
+              <div class="cap2">2/5</div>
+              <img
+                src="images/ps2-edited.png"
+                alt="A photo of PS2"
+              />
+              <div class="cap">Playstation 2 (2000-2004)</div>
+            </div>
+            <div class="fade">
+              <div class="cap2">3/5</div>
+              <img
+                src="images/ps3-img.png"
+                alt="A photo of PS3"
+              />
+              <div class="cap">Playstation 3 (2007-2011)</div>
+            </div>
+            <div class="fade">
+              <div class="cap2">4/5</div>
+              <img
+                src="images/ps4.png"
+                alt="A photo of PS4"
+              />
+              <div class="cap">Playstation 4 (2013-2016)</div>
+            </div>
+            <div class="fade">
+              <div class="cap2">5/5</div>
+              <img
+                src="images/ps5.png"
+                alt="A photo of PS5"
+              />
+              <div class="cap">Playstation 5 (2020)</div>
+            </div>
+            <!-- Navigation controls for the carousel -->
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            <!-- Dots for the carousel -->
+            <div class="carousel-dots" style="text-align: center">
+              <span class="dot" onclick="currentSlide(1)"></span>
+              <span class="dot" onclick="currentSlide(2)"></span>
+              <span class="dot" onclick="currentSlide(3)"></span>
+              <span class="dot" onclick="currentSlide(4)"></span>
+              <span class="dot" onclick="currentSlide(5)"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="full-width-bg">
+      <div class="main">
+        <h2 class="main-heading">30 years of Playstation</h2>
+        <p class="main-description">
+          Playstation is a video gaming brand. Its flagship products consist of
+          a series of home video game consoles produced under the brand. It also
+          includes handhelds, online services, magazines, and other forms of
+          media.
+          <br />
+          <br />
+          Playstation has released five major consoles and several exclusive
+          video games throughout its 30-year history, making it one of the
+          gaming console giants alongside Nintendo and Xbox. 2025 marked its
+          30th anniversary, what better time to take a closer look at its
+          consoles?
+        </p>
+        <div class="Video">
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/_yZEJ6ndNfw"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <div class="video-gap"></div>
+
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/NULUo-7gNAI?si=eQqlJYPLXrsQ9P18"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>© Sufiyyan Panezai</p>
+      <br />
+      <p>
+        This website was created as part of Web Design and Development module
+        coursework at City, University of London
+      </p>
+      <br />
+      <p>Content has been taken and adapted from various websites.</p>
+    </footer>
+  </body>
+</html>

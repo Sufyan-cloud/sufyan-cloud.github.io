@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Coursework from 2025, kept exactly as it was handed in (see the README).
+    "public/playstation-history/**",
   ]),
 ]);
 

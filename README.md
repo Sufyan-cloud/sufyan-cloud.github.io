@@ -22,6 +22,7 @@ Pushing to `main` publishes the site: GitHub Actions checks, builds and deploys 
 | `app/page.tsx` | Home page |
 | `app/work/game-ahead/page.tsx` | Case study: [Game Ahead](https://github.com/Sufyan-cloud/game-ahead), from card sorts and wireframes to a live web app |
 | `app/work/becoming-a-friend/page.tsx` | Case study: a usability test, and the joining process rebuilt as a prototype |
+| `public/playstation-history/` | My MSc web coursework from 2025: a PlayStation history site, hand-coded in HTML, CSS and JavaScript |
 | `components/case-study.tsx` | Pieces both case studies share |
 | `components/clip.tsx` | A silent clip with a pause button |
 | `components/art-grid.tsx` | Game Ahead's colour and shape rule as a picture |
@@ -45,5 +46,10 @@ Pushing to `main` publishes the site: GitHub Actions checks, builds and deploys 
   that ask for less motion.
 - **`/game-ahead/` is taken.** Game Ahead is published from its own repository at that address, so its case study keeps its
   files in `public/work/game-ahead/`.
+- **The PlayStation site stays as it was handed in.** It was on Glitch, which stopped hosting projects in July 2025. Only
+  its links changed: pictures load from `images/` instead of Glitch, the menu script's address is relative, the tab icon
+  (Glitch's own) is gone, and the first video, which PlayStation made private, is the same video from PlayStation
+  Canada's channel. Don't tidy its code or fix it for phones here: the point is that it's my own hand-written work.
+  ESLint skips it.
 - **Nothing is sent anywhere.** There's no server, no analytics and no real payment. The password box is masked with CSS
   so browsers don't offer to save a made-up password.

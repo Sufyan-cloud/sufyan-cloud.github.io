@@ -1,0 +1,453 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --primary-color: #11121a;
+  --hover-color: #272832;
+  --accent-color: #0071ff;
+  --text-color: #f0f0f0;
+  --heading-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.15);
+  --red-accent: #ff4076;
+}
+html {
+  font-family: Poppins, "Segoe UI", sans-serif;
+  color: var(--text-color);
+}
+body {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+}
+main {
+  padding: min(5em, 7%);
+}
+main p {
+  margin-top: 0.35em;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--primary-color);
+  border-bottom: 2px solid #0071ff;
+  justify-content: space-around;
+  padding: 0px 40px; 
+}
+
+
+
+nav ul {
+  list-style: none;
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+
+
+nav .nav-logo {
+  margin-right: auto;
+}
+nav .PS-logo {
+  margin-right: auto;
+  height: 100px;
+  border-bottom: 2px solid var(--text-color);
+}
+
+nav a.accent-link {
+  background-color: var(--accent-color);
+  border-radius: 6px;
+}
+
+div {
+  display: block;
+  unicode-bidi: isolate;
+}
+
+nav li {
+  text-align: -webkit-match-parent;
+  unicode-bidi: isolate;
+  display: flex;
+  padding: 20px;
+}
+
+nav a {
+  font-family: "Montserrat Alternates", sans-serif;
+  display: flex;
+  padding: 1em 2em;
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+nav a:hover {
+  background-color: var(--hover-color);
+}
+#open-sidebar-button {
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  margin-left: auto;
+  cursor: pointer;
+}
+#close-sidebar-button {
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  cursor: pointer;
+}
+#overlay {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: none;
+}
+@media screen and (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    padding: min(5em, 8%);
+  }
+}
+
+@media screen and (max-width: 700px) {
+  #open-sidebar-button,
+  #close-sidebar-button {
+    display: block;
+  }
+  nav {
+    
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 120vh;
+    width: min(15em, 100%);
+    z-index: 10;
+    border-left: 1px solid var(--hover-color);
+    transition: right 300ms ease-out;
+  }
+  nav.show {
+    right: 0;
+  }
+  nav ul {
+    
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav.show ~ #overlay {
+    display: block;
+  }
+
+  nav a {
+    width: 100%;
+  }
+  nav a.active-link {
+    border-bottom: none;
+  }
+  nav .nav-logo {
+    margin-right: unset;
+  }
+}
+.row {
+  display: flex;
+
+  padding: 20px;
+  align-items: center; 
+  justify-content: space-between;
+  gap: 20px; 
+}
+.intro {
+  align-self: flex-start;
+  flex-grow: 1; 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.05);
+
+  border-radius: 8px;
+  border-bottom: 2px solid var(--accent-color);
+  font-size: 1.2rem;
+}
+.intro .title {
+  margin-bottom: 20px;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 3rem;
+  line-height: 1.2;
+  color: var(--heading-color);
+}
+
+.carousel-section {
+  background-color: #1c1f28;
+  margin-top: 5px;
+  flex-grow: 0;
+  display: block;
+  min-height: 600px;
+  justify-content: center;
+  align-items: center;
+
+  
+}
+
+.carousel {
+  box-shadow: 0 4px 6px var(--shadow-color);
+  border-radius: 8px;
+  position: relative;
+  max-height: 800px; 
+  overflow: hidden;
+  margin: 0; 
+  padding: 5px; 
+  width: 80%;
+  text-align: top;
+  border-bottom: 2px solid var(--accent-color);
+}
+.carousel-dots {
+  text-align: center;
+  margin-top: 10px;
+}
+.slide {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+.slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: contain;
+  display: block;
+}
+
+
+.text {
+  color: var(--text-color);
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 2px;
+  text-align: top;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+}
+.fade {
+  display: none;
+  animation-name: fade;
+  animation-duration: 1.5s;
+  position: relative;
+}
+.carousel .fade {
+  position: relative;
+  margin-bottom: 2px; 
+}
+.carousel .fade .text {
+  background: rgba(
+    0,
+    0,
+    0,
+    0.6
+  ); 
+  color: var(--text-color);
+  font-size: 15px;
+  padding: 5px 10px; 
+  position: absolute;
+  bottom: 2px;
+  left: 8px; 
+  margin: 0;
+  border-radius: 4px;
+}
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--heading-color);
+  padding: 1rem;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6 ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+.next {
+  flex-grow: 1;
+  left: 90%;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev {
+  right: 90%;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: var(--hover-color);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active,
+.dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.Description {
+  overflow: hidden; /* Ensures the cursor doesn't wrap */
+  border-right: 0.15em solid var(--accent-color); 
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: 0.15em;
+  animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+.cap2 {
+  overflow: hidden; 
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: 0.15em;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+.cap {
+  overflow: hidden; 
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: 0.15em;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+.intro .Description {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+.trivia {
+  margin-top: 20px;
+  padding: 15px 20px;
+  background-color: rgba(0, 113, 255, 0.1); 
+  border-left: 4px solid var(--accent-color); 
+  color: var(--accent-color);
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--accent-color);
+  }
+}
+.main {
+  max-width: 2000px;
+  margin: 0 auto;
+  align-self: flex-start;
+  flex-grow: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  border-bottom: 2px solid var(--accent-color);
+  font-size: 1.2rem;
+  gap: 20px;
+  background: linear-gradient(135deg, #1c1f28 0%, #282d38 100%);
+}
+.main-heading {
+  margin-bottom: 20px;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: var(--accent-color);
+  text-align: center;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+.main-description {
+  font-family: "Montserrat Alternates", sans-serif;
+}
+
+.Video {
+  display: flex;
+  justify-content: center; /* Center the videos horizontally */
+  align-items: center; /* Align them vertically if they differ in height */
+  gap: 20px; /* Adjust the gap as needed */
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.video-gap {
+  height: 20px; 
+}
+
+.video-container iframe:first-of-type {
+  max-width: 100%;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+footer {
+  margin: 0;
+  padding: 5%;
+  text-align: center;
+  border-top: 2px solid var(--accent-color);
+  box-shadow: 0 4px 6px var(--shadow-color);
+  border-radius: 8px;
+  max-height: 600px;
+}

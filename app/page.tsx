@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PenPath } from "@/components/pen-path";
 import { site } from "@/lib/site";
 import landscape from "./work/game-ahead/images/home.webp";
+import playstation from "./work/playstation-history/images/home.webp";
 
 const process = [
   { step: "Research", text: "Interviews and moderated usability tests, so the problem is real before any design." },
@@ -81,6 +82,35 @@ export default function Home() {
               </span>
             </div>
           </Link>
+
+          {/* A plain link: the site is static files in public/, not a page of this app. */}
+          <a
+            href="/playstation-history/"
+            className="glass group flex flex-col gap-6 p-6 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10"
+          >
+            <Image
+              src={playstation}
+              alt=""
+              className="h-auto w-full rounded-xl border border-white/10"
+              placeholder="blur"
+            />
+            <div>
+              <p className="text-sm text-lilac">Front-end development · MSc coursework</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">30 years of PlayStation, coded by hand</h3>
+              <p className="mt-3">
+                For my MSc web module I built a five-page site about PlayStation: a console timeline, spec tables, a
+                searchable list of exclusive games and a quiz. I wrote the HTML, CSS and JavaScript myself. AI only
+                suggested a few colours and helped me find bugs.
+              </p>
+              <p className="mt-3 text-sm text-muted">
+                Kept as I handed it in, in May 2025. Best on a computer: making it fit phones was the part I ran out of
+                time for.
+              </p>
+              <span className="mt-4 inline-block font-medium text-pink">
+                Visit the site <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </div>
+          </a>
         </div>
       </section>
 
